@@ -54,7 +54,7 @@ export default function Navbar() {
         >
             <div className="container mx-auto px-4 sm:px-6 flex justify-between items-center">
                 <Link href="/" className="text-xl sm:text-2xl font-bold tracking-tighter text-white">
-                    ZARYAB<span className="text-cyan-400">ANWAR</span>
+                    ZARYAB <span className="text-cyan-400">&nbsp;ANWAR</span>
                 </Link>
 
                 {/* Desktop Menu */}

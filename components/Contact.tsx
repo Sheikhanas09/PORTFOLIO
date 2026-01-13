@@ -3,13 +3,21 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useRef } from "react";
-import { ArrowRight, Mail, MapPin, Phone, MessageCircle } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowRight, Mail, MapPin, Phone, MessageCircle, Loader2, CheckCircle2, XCircle } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Contact() {
     const containerRef = useRef(null);
+    const [formData, setFormData] = useState({
+        firstName: '',
+        lastName: '',
+        email: '',
+        message: ''
+    });
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [submitStatus, setSubmitStatus] = useState<{ type: 'success' | 'error' | null; message: string }>({ type: null, message: '' });
 
     useGSAP(() => {
         const tl = gsap.timeline({
@@ -36,6 +44,70 @@ export default function Contact() {
         }, "-=0.6");
 
     }, { scope: containerRef });
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        const { name, value } = e.target;
+        setFormData(prev => ({
+            ...prev,
+            [name]: value
+        }));
+        // Clear status message when user starts typing
+        if (submitStatus.type) {
+            setSubmitStatus({ type: null, message: '' });
+        }
+    };
+
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        
+        // Reset status
+        setSubmitStatus({ type: null, message: '' });
+
+        // Client-side validation
+        if (!formData.firstName.trim() || !formData.lastName.trim() || !formData.email.trim() || !formData.message.trim()) {
+            setSubmitStatus({ type: 'error', message: 'Please fill in all fields.' });
+            return;
+        }
+
+        // Email validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(formData.email)) {
+            setSubmitStatus({ type: 'error', message: 'Please enter a valid email address.' });
+            return;
+        }
+
+        setIsSubmitting(true);
+
+        try {
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData),
+            });
+
+            const data = await response.json();
+
+            if (response.ok && data.success) {
+                setSubmitStatus({ type: 'success', message: 'Message sent successfully! I\'ll get back to you soon.' });
+                // Reset form
+                setFormData({
+                    firstName: '',
+                    lastName: '',
+                    email: '',
+                    message: ''
+                });
+            } else {
+                setSubmitStatus({ type: 'error', message: data.error || 'Failed to send message. Please try again.' });
+            }
+        } catch (error) {
+            console.error('Error submitting form:', error);
+            setSubmitStatus({ type: 'error', message: 'An unexpected error occurred. Please try again later.' });
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
 
     return (
         <section ref={containerRef} className="py-12 sm:py-16 md:py-24 relative overflow-hidden">
@@ -88,50 +160,99 @@ export default function Contact() {
                     </div>
 
                     <div className="contact-form bg-white/5 backdrop-blur-sm p-5 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl border border-white/10 hover:border-cyan-500/30 transition-colors duration-500">
-                        <form className="space-y-4 sm:space-y-5 md:space-y-6">
+                        <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5 md:space-y-6">
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 md:gap-6">
                                 <div className="space-y-2">
-                                    <label className="text-xs sm:text-sm font-medium text-gray-400">First Name</label>
+                                    <label htmlFor="firstName" className="text-xs sm:text-sm font-medium text-gray-400">First Name</label>
                                     <input 
+                                        id="firstName"
+                                        name="firstName"
                                         type="text" 
-                                        className="w-full bg-black/50 border border-white/10 rounded-lg sm:rounded-xl px-4 py-3 text-sm sm:text-base text-white focus:outline-none focus:border-cyan-400 transition-colors touch-manipulation" 
+                                        value={formData.firstName}
+                                        onChange={handleChange}
+                                        required
+                                        disabled={isSubmitting}
+                                        className="w-full bg-black/50 border border-white/10 rounded-lg sm:rounded-xl px-4 py-3 text-sm sm:text-base text-white focus:outline-none focus:border-cyan-400 transition-colors touch-manipulation disabled:opacity-50 disabled:cursor-not-allowed" 
                                         placeholder="John"
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-xs sm:text-sm font-medium text-gray-400">Last Name</label>
+                                    <label htmlFor="lastName" className="text-xs sm:text-sm font-medium text-gray-400">Last Name</label>
                                     <input 
+                                        id="lastName"
+                                        name="lastName"
                                         type="text" 
-                                        className="w-full bg-black/50 border border-white/10 rounded-lg sm:rounded-xl px-4 py-3 text-sm sm:text-base text-white focus:outline-none focus:border-cyan-400 transition-colors touch-manipulation" 
+                                        value={formData.lastName}
+                                        onChange={handleChange}
+                                        required
+                                        disabled={isSubmitting}
+                                        className="w-full bg-black/50 border border-white/10 rounded-lg sm:rounded-xl px-4 py-3 text-sm sm:text-base text-white focus:outline-none focus:border-cyan-400 transition-colors touch-manipulation disabled:opacity-50 disabled:cursor-not-allowed" 
                                         placeholder="Doe"
                                     />
                                 </div>
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-xs sm:text-sm font-medium text-gray-400">Email Address</label>
+                                <label htmlFor="email" className="text-xs sm:text-sm font-medium text-gray-400">Email Address</label>
                                 <input 
+                                    id="email"
+                                    name="email"
                                     type="email" 
-                                    className="w-full bg-black/50 border border-white/10 rounded-lg sm:rounded-xl px-4 py-3 text-sm sm:text-base text-white focus:outline-none focus:border-cyan-400 transition-colors touch-manipulation" 
+                                    value={formData.email}
+                                    onChange={handleChange}
+                                    required
+                                    disabled={isSubmitting}
+                                    className="w-full bg-black/50 border border-white/10 rounded-lg sm:rounded-xl px-4 py-3 text-sm sm:text-base text-white focus:outline-none focus:border-cyan-400 transition-colors touch-manipulation disabled:opacity-50 disabled:cursor-not-allowed" 
                                     placeholder="john@example.com"
                                 />
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-xs sm:text-sm font-medium text-gray-400">Message</label>
+                                <label htmlFor="message" className="text-xs sm:text-sm font-medium text-gray-400">Message</label>
                                 <textarea 
+                                    id="message"
+                                    name="message"
                                     rows={4} 
-                                    className="w-full bg-black/50 border border-white/10 rounded-lg sm:rounded-xl px-4 py-3 text-sm sm:text-base text-white focus:outline-none focus:border-cyan-400 transition-colors resize-none touch-manipulation" 
+                                    value={formData.message}
+                                    onChange={handleChange}
+                                    required
+                                    disabled={isSubmitting}
+                                    className="w-full bg-black/50 border border-white/10 rounded-lg sm:rounded-xl px-4 py-3 text-sm sm:text-base text-white focus:outline-none focus:border-cyan-400 transition-colors resize-none touch-manipulation disabled:opacity-50 disabled:cursor-not-allowed" 
                                     placeholder="Tell me about your project..."
                                 />
                             </div>
 
+                            {submitStatus.type && (
+                                <div className={`flex items-center gap-2 p-3 rounded-lg text-sm ${
+                                    submitStatus.type === 'success' 
+                                        ? 'bg-green-500/10 border border-green-500/30 text-green-400' 
+                                        : 'bg-red-500/10 border border-red-500/30 text-red-400'
+                                }`}>
+                                    {submitStatus.type === 'success' ? (
+                                        <CheckCircle2 className="w-4 h-4 shrink-0" />
+                                    ) : (
+                                        <XCircle className="w-4 h-4 shrink-0" />
+                                    )}
+                                    <span>{submitStatus.message}</span>
+                                </div>
+                            )}
+
                             <button 
                                 type="submit" 
-                                className="w-full bg-white text-black font-bold py-3.5 sm:py-4 rounded-lg sm:rounded-xl hover:bg-cyan-400 active:bg-cyan-500 transition-colors flex items-center justify-center gap-2 text-sm sm:text-base min-h-[48px] touch-manipulation"
+                                disabled={isSubmitting}
+                                className="w-full bg-white text-black font-bold py-3.5 sm:py-4 rounded-lg sm:rounded-xl hover:bg-cyan-400 active:bg-cyan-500 transition-colors flex items-center justify-center gap-2 text-sm sm:text-base min-h-[48px] touch-manipulation disabled:opacity-50 disabled:cursor-not-allowed"
                             >
-                                Send Message
-                                <ArrowRight className="w-4 h-4" />
+                                {isSubmitting ? (
+                                    <>
+                                        <Loader2 className="w-4 h-4 animate-spin" />
+                                        Sending...
+                                    </>
+                                ) : (
+                                    <>
+                                        Send Message
+                                        <ArrowRight className="w-4 h-4" />
+                                    </>
+                                )}
                             </button>
                         </form>
                     </div>
