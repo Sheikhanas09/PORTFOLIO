@@ -35,8 +35,8 @@ export default function Footer() {
                 <div className="border-t border-white/5 pt-6 sm:pt-8 flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4">
                     <p className="text-gray-500 text-xs text-center sm:text-left">© 2025 Zaryab Anwar. All rights reserved.</p>
                     <div className="flex gap-4 sm:gap-6">
-                        <a href="https://github.com/zaryabanwar" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-white transition-colors text-xs touch-manipulation">GitHub</a>
-                        <a href="https://linkedin.com/in/zaryabanwar" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-white transition-colors text-xs touch-manipulation">LinkedIn</a>
+                        <a href="https://github.com/ZaryabKhan222" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-white transition-colors text-xs touch-manipulation">GitHub</a>
+                        <a href="https://www.linkedin.com/in/zaryab-anwar-758053293/" target="_blank" rel="noopener noreferrer" className="text-gray-500 hover:text-white transition-colors text-xs touch-manipulation">LinkedIn</a>
                     </div>
                 </div>
             </div>
