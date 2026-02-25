@@ -133,7 +133,7 @@ export default function Contact() {
                                 </div>
                                 <div>
                                     <h4 className="font-bold text-white mb-1 text-sm sm:text-base">Email Me</h4>
-                                    <a href="mailto:zaryabanwar222@gmail.com" className="text-gray-400 text-xs sm:text-sm hover:text-white transition-colors break-all">zaryabanwar222@gmail.com</a>
+                                    <a href="mailto:zaryabanwar222@gmail.com" className="text-gray-400 text-xs sm:text-sm hover:text-white transition-colors break-all">sheikhanass9001@gmail.com</a>
                                 </div>
                             </div>
 
@@ -143,7 +143,7 @@ export default function Contact() {
                                 </div>
                                 <div>
                                     <h4 className="font-bold text-white mb-1 text-sm sm:text-base">WhatsApp</h4>
-                                    <a href="https://wa.me/923354658304" target="_blank" rel="noopener noreferrer" className="text-gray-400 text-xs sm:text-sm hover:text-white transition-colors break-all">+92 335 4658304</a>
+                                    <a href="https://wa.me/923354658304" target="_blank" rel="noopener noreferrer" className="text-gray-400 text-xs sm:text-sm hover:text-white transition-colors break-all">+92 3143228399</a>
                                 </div>
                             </div>
 
@@ -153,7 +153,7 @@ export default function Contact() {
                                 </div>
                                 <div>
                                     <h4 className="font-bold text-white mb-1 text-sm sm:text-base">Location</h4>
-                                    <p className="text-gray-400 text-xs sm:text-sm">Available for remote work</p>
+                                    <p className="text-gray-400 text-xs sm:text-sm">Available for remote & onsite work</p>
                                 </div>
                             </div>
                         </div>

@@ -15,8 +15,8 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Zaryab Anwar - Full Stack Engineer",
-  description: "Full Stack Engineer with 3 years of experience in MERN, MEAN, Nest, Next, FastAPI, Flask, AI/ML, RAG, System Design, and Workflows.",
+  title: "Muhammad Anas - Frontend Developer",
+  description: "Frontend Developer with 6 months of experience in HTML5, CSS3, React.js, Next.js, JavaScript, TailwindCss.",
 };
 
 export default function RootLayout({

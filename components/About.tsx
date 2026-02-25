@@ -33,27 +33,24 @@ export default function About() {
 
                 <div className="space-y-4 sm:space-y-5 md:space-y-6 text-base sm:text-lg text-gray-300 leading-relaxed">
                     <p className="about-text">
-                        I'm a passionate Full Stack Engineer with 3 years of hands-on experience building scalable web applications and AI-powered solutions. 
-                        I thrive on solving complex problems and turning ideas into reality through clean, efficient code.
+                       Hi, I’m Muhammad Anas, a passionate Frontend Developer with 6 months of professional experience in creating responsive and interactive web applications. I specialize in transforming design ideas into seamless user experiences using React, Tailwind CSS, and JavaScript. I actively use and explore modern AI tools to streamline development, enhance productivity, and stay ahead in the rapidly evolving tech landscape.
                     </p>
                     <p className="about-text">
-                        My expertise spans across the entire development stack - from crafting responsive frontends with React and Next.js, 
-                        to building robust backends with Node.js, Nest.js, FastAPI, and Flask. I'm particularly passionate about AI/ML integration, 
-                        RAG systems, and designing scalable architectures that can grow with your business.
+                       I am also highly skilled in Figma, where I create pixel-perfect designs and prototypes that translate flawlessly into functional web applications. In addition to my development work, I serve as the Team Lead at NCSS, leading a talented group of Event Management.
                     </p>
                     <p className="about-text">
-                        When I'm not coding, I'm constantly learning about new technologies, system design patterns, and workflow automation techniques 
-                        to stay at the forefront of the ever-evolving tech landscape.
+                       I enjoy crafting modern, clean interfaces, exploring innovative tools, and continuously learning new technologies to deliver impactful, user-focused solutions.
                     </p>
                 </div>
 
                 <div className="mt-12 sm:mt-16 md:mt-20 border-t border-gray-800 pt-8 sm:pt-10">
                     <h3 className="about-text text-base sm:text-lg md:text-xl uppercase tracking-widest text-gray-500 mb-6 sm:mb-8">Core Expertise</h3>
                     <div className="about-text grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-                        <div className="text-sm sm:text-base md:text-lg font-semibold text-gray-400">MERN Stack</div>
-                        <div className="text-sm sm:text-base md:text-lg font-semibold text-gray-400">MEAN Stack</div>
-                        <div className="text-sm sm:text-base md:text-lg font-semibold text-gray-400">AI/ML & RAG</div>
-                        <div className="text-sm sm:text-base md:text-lg font-semibold text-gray-400">System Design</div>
+                        <div className="text-sm sm:text-base md:text-lg font-semibold text-gray-400">HTML5</div>
+                        <div className="text-sm sm:text-base md:text-lg font-semibold text-gray-400">CSS3</div>
+                        <div className="text-sm sm:text-base md:text-lg font-semibold text-gray-400">JavaScript</div>
+                        <div className="text-sm sm:text-base md:text-lg font-semibold text-gray-400">React.js</div>
+                        <div className="text-sm sm:text-base md:text-lg font-semibold text-gray-400">Next.js</div>
                     </div>
                 </div>
             </div>

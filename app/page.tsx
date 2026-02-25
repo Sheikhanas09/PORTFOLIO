@@ -1,6 +1,6 @@
 import Hero from "@/components/Hero";
 import About from "@/components/About";
-import Services from "@/components/Services";
+// import Services from "@/components/Services";
 import Portfolio from "@/components/Portfolio";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -33,7 +33,7 @@ export default function Home() {
           backgroundImage: `linear-gradient(to right, #00d4ff 1px, transparent 1px), linear-gradient(to bottom, #00d4ff 1px, transparent 1px)`,
           backgroundSize: '40px 40px'
         }} />
-        <Services />
+        {/* <Services /> */}
       </div>
 
       {/* Visual separator with glowing gradient */}

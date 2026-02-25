@@ -82,56 +82,43 @@ export default function Hero() {
                 {/* Main Headline */}
                 <h1 className="hero-title text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-bold tracking-tight mb-3 sm:mb-4 md:mb-6 leading-tight">
                     <span className="block text-white mb-1 sm:mb-2">
-                        Zaryab Anwar
+                        Muhammad Anas
                     </span>
                     <span className="block bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-400">
-                        Full Stack Engineer
+                        Frontend Developer
                     </span>
                 </h1>
 
                 {/* Subtitle */}
                 <p className="hero-subtitle text-base sm:text-lg md:text-xl lg:text-2xl text-gray-400 mb-4 sm:mb-6 md:mb-8 max-w-3xl mx-auto font-light px-2 sm:px-4 leading-relaxed">
-                    3 Years of Experience Building Scalable Web Applications & AI Solutions
+                    6 Months of Experience Building Scalable Web Applications
                 </p>
 
                 {/* Description */}
                 <p className="hero-description text-sm sm:text-base md:text-lg text-gray-500 max-w-2xl mx-auto mb-8 sm:mb-12 md:mb-16 leading-relaxed px-2 sm:px-4">
-                    Specialized in MERN, MEAN, Nest.js, Next.js, FastAPI, Flask, AI/ML, RAG, System Design, and Workflow Automation.
-                    Passionate about creating intelligent, scalable solutions that solve real-world problems.
+                    6 months of professional experience in frontend development, creating responsive and interactive web applications using HTML5, CSS3, React.js, Next.js, Tailwind CSS, and JavaScript. Skilled in translating design mockups into high-quality code and enhancing user experiences through modern UI/UX practices.
                 </p>
 
                 {/* Statistics - Clean and Professional */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 md:gap-8 mb-8 sm:mb-12 md:mb-16 max-w-4xl mx-auto px-2 sm:px-4">
-                    <div className="hero-stats bg-zinc-900/40 sm:bg-zinc-900/20 md:bg-transparent p-4 sm:p-6 md:p-0 rounded-xl border border-zinc-800/50 sm:border-0">
-                        <div className="flex items-center justify-center gap-2 mb-2">
-                            <Code2 className="w-5 h-5 sm:w-5 sm:h-5 text-cyan-400" />
-                            <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-white">
-                                <AnimatedCounter value={3} suffix="+" />
-                            </div>
-                        </div>
-                        <p className="text-gray-500 text-xs sm:text-sm">Years Experience</p>
-                    </div>
+              {/* Statistics - Clean and Professional */}
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 md:gap-8 mb-8 sm:mb-12 md:mb-16 max-w-2xl mx-auto px-2 sm:px-4">
+    <div className="hero-stats flex flex-col items-center justify-center bg-zinc-900/40 sm:bg-zinc-900/20 md:bg-transparent p-4 sm:p-6 md:p-0 rounded-xl border border-zinc-800/50 sm:border-0">
+        <Code2 className="w-5 h-5 sm:w-5 sm:h-5 text-cyan-400 mb-1" />
+        <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-white">
+            <AnimatedCounter value={6} suffix="+" />
+        </div>
+        <p className="text-gray-500 text-xs sm:text-sm mt-2">Months Experience</p>
+    </div>
 
-                    <div className="hero-stats bg-zinc-900/40 sm:bg-zinc-900/20 md:bg-transparent p-4 sm:p-6 md:p-0 rounded-xl border border-zinc-800/50 sm:border-0">
-                        <div className="flex items-center justify-center gap-2 mb-2">
-                            <Rocket className="w-5 h-5 sm:w-5 sm:h-5 text-blue-400" />
-                            <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-white">
-                                <AnimatedCounter value={20} suffix="+" />
-                            </div>
-                        </div>
-                        <p className="text-gray-500 text-xs sm:text-sm">Projects Completed</p>
-                    </div>
+    <div className="hero-stats flex flex-col items-center justify-center bg-zinc-900/40 sm:bg-zinc-900/20 md:bg-transparent p-4 sm:p-6 md:p-0 rounded-xl border border-zinc-800/50 sm:border-0">
+        <Rocket className="w-5 h-5 sm:w-5 sm:h-5 text-blue-400 mb-1" />
+        <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-white">
+            <AnimatedCounter value={7} suffix="+" />
+        </div>
+        <p className="text-gray-500 text-xs sm:text-sm mt-2">Projects Completed</p>
+    </div>
+</div>
 
-                    <div className="hero-stats bg-zinc-900/40 sm:bg-zinc-900/20 md:bg-transparent p-4 sm:p-6 md:p-0 rounded-xl border border-zinc-800/50 sm:border-0">
-                        <div className="flex items-center justify-center gap-2 mb-2">
-                            <Users className="w-5 h-5 sm:w-5 sm:h-5 text-cyan-400" />
-                            <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-white">
-                                <AnimatedCounter value={15} suffix="+" />
-                            </div>
-                        </div>
-                        <p className="text-gray-500 text-xs sm:text-sm">Technologies</p>
-                    </div>
-                </div>
 
                 {/* CTA Buttons - Professional, touch-friendly */}
                 <div className="hero-cta flex flex-col sm:flex-row justify-center gap-3 sm:gap-4 px-4 sm:px-0">

@@ -12,12 +12,12 @@ gsap.registerPlugin(ScrollTrigger);
 
 const projects = [
     {
-        title: "Swaapty",
+        title: "Egg Sphere",
         category: "Full Stack Application",
-        description: "Full Stack web app with WebSocket for swapping products. Features include creating ads, swapping ads, real-time chat, and real-time notifications.",
+        description: "A complete full-stack dashboard built to manage customers, orders, and inventory efficiently. The system includes secure login and sign-up authentication, real-time data handling, and a modern, responsive user interface. It also provides reporting features to help track business performance and inventory status",
         image: "/portfolio-interface.png",
-        url: "https://swaapty.com/",
-        tech: "Next.js, Nest.js, Tailwind, TypeORM, Docker, Nginx, PostgreSQL"
+        url: "https://eggs-dashboard.netlify.app/",
+        tech: "React.js, Tailwind, Supabase,"
     },
     {
         title: "Saleto Workspace",
